@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Калькулятор займов</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f8f9fa;
+      padding: 20px;
+      max-width: 800px;
+      margin: auto;
+      line-height: 1.6;
+      color: #333;
+    }
+    .calc {
+      background: white;
+      padding: 30px;
+      border-radius: 12px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+    }
+    h2 {
+      text-align: center;
+      color: #1a3c34;
+      margin-bottom: 8px;
+    }
+    .subtitle {
+      text-align: center;
+      color: #555;
+      margin-bottom: 25px;
+      font-size: 0.95em;
+    }
+    label {
+      display: block;
+      margin: 18px 0 6px;
+      font-weight: bold;
+      color: #444;
+    }
+    input[type="number"] {
+      padding: 14px;
+      width: 100%;
+      font-size: 18px;
+      border: 1px solid #d1d5db;
+      border-radius: 8px;
+      box-sizing: border-box;
+    }
+    .checkbox-label {
+      display: flex;
+      align-items: center;
+      margin: 20px 0;
+      font-weight: normal;
+    }
+    button {
+      background: #10b981;
+      color: white;
+      border: none;
+      padding: 16px;
+      font-size: 19px;
+      width: 100%;
+      border-radius: 10px;
+      cursor: pointer;
+      margin-top: 15px;
+      font-weight: bold;
+    }
+    button:hover {
+      background: #059669;
+    }
+    #result {
+      margin-top: 30px;
+    }
+    .result-block {
+      background: #f0fdf4;
+      padding: 20px;
+      border-radius: 10px;
+      border: 1px solid #d1fae5;
+      margin: 25px 0;
+    }
+    .result-line {
+      font-size: 1.25em;
+      margin: 12px 0;
+    }
+    .total {
+      font-size: 1.6em;
+      font-weight: bold;
+      color: #065f46;
+      text-align: center;
+      margin-top: 20px;
+    }
+    .next-step {
+      text-align: center;
+      margin: 35px 0 20px;
+      font-size: 1.1em;
+      color: #374151;
+    }
+    .action-btn {
+      background: #3b82f6;
+      padding: 18px;
+      font-size: 20px;
+      border-radius: 10px;
+    }
+    .action-btn:hover {
+      background: #2563eb;
+    }
+    .small-info {
+      font-size: 0.82em;
+      color: #6b7280;
+      text-align: center;
+      margin-top: 40px;
+      line-height: 1.5;
+    }
+  </style>
+</head>
+<body>
+
+<div class="calc">
+  <h2>Калькулятор займов</h2>
+  <div class="subtitle">Расчёт переплаты и итоговой суммы к возврату</div>
+  
+  <label>Сумма займа (₽):</label>
+  <input type="number" id="sum" value="15000" min="1000" max="100000" step="1000">
+  
+  <label>Срок (дней):</label>
+  <input type="number" id="days" value="14" min="5" max="180" step="1">
+  
+  <label class="checkbox-label">
+    <input type="checkbox" id="first" checked>
+    Первый займ (0% в день)
+  </label>
+  
+  <button onclick="calculate()">Рассчитать</button>
+  
+  <div id="result"></div>
+</div>
+
+<script>
+function calculate() {
+  const sum   = parseFloat(document.getElementById("sum").value)   || 0;
+  const days  = parseFloat(document.getElementById("days").value)  || 0;
+  const isFirst = document.getElementById("first").checked;
+
+  if (sum < 1000 || days < 5 || sum > 100000 || days > 180) {
+    document.getElementById("result").innerHTML = 
+      '<p style="color:#dc2626; text-align:center; font-weight:bold;">' +
+      'Введите корректные значения:<br>сумма 1 000 – 100 000 ₽, срок 5 – 180 дней</p>';
+    return;
+  }
+
+  const dailyRate = isFirst ? 0 : 0.008;
+  const overpay   = Math.round(sum * dailyRate * days);
+  const total     = sum + overpay;
+
+  const rateDisplay = isFirst ? "0%" : "0,8% в день";
+
+  let html = `
+    <div class="result-block">
+      <div class="result-line">Процентная ставка: <b>${rateDisplay}</b></div>
+      <div class="result-line">Переплата: <b>${overpay.toLocaleString('ru-RU')} ₽</b></div>
+      <div class="result-line total">К возврату: ${total.toLocaleString('ru-RU')} ₽</div>
+    </div>
+
+    <div class="next-step">
+      Посмотрите, что вам одобрили на ваши условия
+    </div>
+
+    <button class="action-btn" onclick="window.open('https://oformitzaymisrochno.zaimstore.com/?ilfid=dc_59110083-3183571486', '_blank')">
+      Выбрать и оформить займ →
+    </button>
+  `;
+
+  document.getElementById("result").innerHTML = html;
+}
+</script>
+
+<div class="small-info">
+  Расчёт является примерным и не учитывает возможные индивидуальные условия, комиссии и акции.<br>
+  Точные параметры доступны после рассмотрения заявки.
+</div>
+
+</body>
+</html>
